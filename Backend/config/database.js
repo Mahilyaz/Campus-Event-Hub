@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
+    // ✅ DB_URI use pannu (en .env la DB_URI irukku!)
     const conn = await mongoose.connect(process.env.MONGODB_URI, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
@@ -14,7 +15,6 @@ const connectDB = async () => {
     process.exit(1);
   }
 };
-
 
 mongoose.connection.on('disconnected', () => {
   console.log('⚠️  MongoDB disconnected');

@@ -31,9 +31,9 @@ function Navbar() {
   const isActive = (path) => location.pathname === path;
 
   const getDashboardPath = () => {
-    if (user?.accountType === "Student") return "/user-dashboard";
-    if (user?.accountType === "College Admin") return "/admin-dashboard";
-    if (user?.accountType === "Super Admin") return "/superadmin-dashboard";
+    if (user?.accountType === "Student") return "/student/dashboard";
+    if (user?.accountType === "College Admin") return "/admin/dashboard";
+    if (user?.accountType === "Super Admin") return "/super-admin/dashboard";
     return "/";
   };
 
@@ -43,10 +43,10 @@ function Navbar() {
       <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-20">
-            {/* Brand */}
+            {/* Brand - FIXED */}
             <Link
               to="/"
-              className="flex items-center gap-2 text-transparent bg-clip-text bg-linear-to-r from-indigo-500 to-purple-600 text-2xl font-extrabold"
+              className="flex items-center gap-2 text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-2xl font-extrabold"
             >
               CampusHub
             </Link>
@@ -60,7 +60,7 @@ function Navbar() {
                     className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300
                       ${
                         isActive("/events")
-                          ? "bg-linear-to-r from-indigo-500 to-purple-600 text-white shadow-md"
+                          ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md"
                           : "border-2 border-indigo-500 text-indigo-600 hover:bg-indigo-50"
                       }`}
                   >
@@ -73,9 +73,9 @@ function Navbar() {
                     className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300
                       ${
                         isActive("/user-dashboard") ||
-                        isActive("/admin-dashboard") ||
+                        isActive("/admin/dashboard") ||
                         isActive("/superadmin-dashboard")
-                          ? "bg-linear-to-r from-indigo-500 to-purple-600 text-white shadow-md"
+                          ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md"
                           : "border-2 border-indigo-500 text-indigo-600 hover:bg-indigo-50"
                       }`}
                   >
@@ -90,8 +90,8 @@ function Navbar() {
             <div className="hidden md:flex items-center gap-4">
               {token ? (
                 <>
-                  <div className="flex items-center gap-3 pl-3 pr-5 py-2 border border-indigo-200 bg-linear-to-r from-indigo-50 to-purple-50 rounded-full shadow-sm">
-                    <div className="w-10 h-10 rounded-full bg-linear-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-md uppercase">
+                  <div className="flex items-center gap-3 pl-3 pr-5 py-2 border border-indigo-200 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-full shadow-sm">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-md uppercase">
                       {user?.fullName?.charAt(0)}
                     </div>
                     <div className="text-left">
@@ -103,7 +103,7 @@ function Navbar() {
                   </div>
                   <button
                     onClick={handleLogout}
-                    className="flex items-center gap-2 px-5 py-2 rounded-full bg-linear-to-r from-pink-500 to-red-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all"
+                    className="flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-pink-500 to-red-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all"
                   >
                     <FaRightFromBracket /> Logout
                   </button>
@@ -118,7 +118,7 @@ function Navbar() {
                   </Link>
                   <Link
                     to="/register"
-                    className="flex items-center gap-2 px-5 py-2 rounded-full bg-linear-to-r from-indigo-500 to-purple-600 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all"
+                    className="flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all"
                   >
                     <FaUserPlus /> Register
                   </Link>
@@ -148,7 +148,7 @@ function Navbar() {
       {/* Mobile Menu */}
       <div
         className={`fixed top-0 right-0 w-72 h-full bg-white shadow-2xl z-50 flex flex-col transform transition-transform duration-300 ease-in-out
-        ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+          ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex flex-col h-full p-6">
           {/* Close Button */}
@@ -163,7 +163,7 @@ function Navbar() {
           {token && (
             <>
               <div className="flex items-center gap-3 px-4 py-3 mt-6 bg-indigo-50 rounded-xl border border-indigo-200">
-                <div className="w-10 h-10 rounded-full bg-linear-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
                   {user?.fullName?.charAt(0)}
                 </div>
                 <div className="flex flex-col">
@@ -186,7 +186,7 @@ function Navbar() {
                   className={`flex items-center gap-3 px-5 py-3 rounded-lg font-semibold text-sm transition-all
                     ${
                       isActive("/events")
-                        ? "bg-linear-to-r from-indigo-500 to-purple-600 text-white shadow-md"
+                        ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md"
                         : "border-2 border-indigo-500 text-indigo-600 hover:bg-indigo-50"
                     }`}
                 >
@@ -200,7 +200,7 @@ function Navbar() {
                       isActive("/user-dashboard") ||
                       isActive("/admin-dashboard") ||
                       isActive("/superadmin-dashboard")
-                        ? "bg-linear-to-r from-indigo-500 to-purple-600 text-white shadow-md"
+                        ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md"
                         : "border-2 border-indigo-500 text-indigo-600 hover:bg-indigo-50"
                     }`}
                 >
@@ -215,7 +215,7 @@ function Navbar() {
           {token ? (
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-5 py-3 rounded-full bg-linear-to-r from-pink-500 to-red-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition"
+              className="flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-pink-500 to-red-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition"
             >
               <FaRightFromBracket /> Logout
             </button>
@@ -231,7 +231,7 @@ function Navbar() {
               <Link
                 to="/register"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center gap-2 px-5 py-3 rounded-full bg-linear-to-r from-indigo-500 to-purple-600 text-white font-semibold text-sm shadow-md hover:shadow-lg transition"
+                className="flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold text-sm shadow-md hover:shadow-lg transition"
               >
                 <FaUserPlus /> Register
               </Link>
